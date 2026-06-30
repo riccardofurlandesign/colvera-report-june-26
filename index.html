@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Colvera Profumi — Report Mensile · Giugno 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f3ee;--bg-2:#efeae1;--ink:#22222a;--ink-soft:#52515b;--ink-faint:#8b8893;
+    --accent:#5d3a60;--p1:#8f6f92;--p2:#6e4a6f;--p3:#492c4d;
+    --green:#5c6e4f;--line:#e0d9cd;--line-soft:#ebe5da;--card:#fcfaf5;
+    --maxw:1040px;--readw:720px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Hanken Grotesk',sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 30px}
+  .narrow{max-width:var(--readw)}
+  #bar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:50}
+  nav{position:sticky;top:0;z-index:40;backdrop-filter:blur(9px);background:rgba(246,243,238,.85);border-bottom:1px solid var(--line-soft)}
+  nav .inner{max-width:var(--maxw);margin:0 auto;padding:14px 30px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .mark{font-family:'Newsreader',serif;font-weight:500;letter-spacing:.2em;text-transform:uppercase;font-size:13px}
+  .navlinks{display:flex;gap:26px}
+  .navlinks a{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--ink-soft);text-decoration:none;transition:color .2s}
+  .navlinks a:hover{color:var(--accent)}
+  @media(max-width:740px){.navlinks{display:none}}
+
+  header.hero{padding:92px 0 58px}
+  .rule{width:54px;height:2px;background:var(--accent);margin-bottom:32px}
+  .eyebrow{font-size:12px;letter-spacing:.32em;text-transform:uppercase;font-weight:700;color:var(--accent)}
+  h1{font-family:'Newsreader',serif;font-weight:500;font-size:clamp(38px,6.2vw,68px);line-height:1.05;letter-spacing:-.01em;margin-top:20px;max-width:16ch}
+  .sub{font-family:'Newsreader',serif;font-weight:400;font-style:italic;font-size:clamp(18px,2.3vw,23px);color:var(--ink-soft);margin-top:22px;max-width:52ch;line-height:1.5}
+  .meta-row{display:flex;flex-wrap:wrap;margin-top:46px;border-top:1px solid var(--line);max-width:720px}
+  .meta-cell{flex:1 1 150px;padding:22px 28px 6px 0;border-right:1px solid var(--line)}
+  .meta-cell:last-child{border-right:none}
+  .meta-cell .k{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint);font-weight:700}
+  .meta-cell .v{font-family:'Newsreader',serif;font-size:24px;font-weight:500;margin-top:5px;line-height:1.12}
+  .meta-cell .v small{display:block;font-size:13px;font-weight:500;color:var(--ink-soft);letter-spacing:0;font-family:'Hanken Grotesk'}
+
+  section{padding:58px 0;border-top:1px solid var(--line-soft)}
+  .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:26px}
+  .sec-num{font-family:'Newsreader',serif;font-size:14px;font-weight:600;color:var(--accent);letter-spacing:.1em;min-width:30px;padding-top:7px}
+  h2{font-family:'Newsreader',serif;font-weight:500;font-size:clamp(26px,3.6vw,38px);line-height:1.12;letter-spacing:-.01em}
+  h2 em{font-style:italic;color:var(--accent)}
+  p{margin:0 0 18px}p:last-child{margin-bottom:0}
+  strong{font-weight:700}.muted{color:var(--ink-soft)}.small{font-size:14.5px;line-height:1.6}
+
+  /* big stat grid */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  @media(max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:460px){.stats{grid-template-columns:1fr}}
+  .stat{background:var(--card);padding:24px 22px}
+  .stat .n{font-family:'Newsreader',serif;font-size:34px;font-weight:500;line-height:1;color:var(--ink)}
+  .stat .l{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);font-weight:600;margin-top:9px;line-height:1.35}
+  .stat.accent .n{color:var(--accent)}
+
+  .card{background:var(--card);border:1px solid var(--line-soft);border-radius:12px;padding:28px 30px}
+  .grid{display:grid;gap:18px}.g2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:780px){.g2{grid-template-columns:1fr}}
+
+  /* follower highlight */
+  .follow{display:flex;align-items:center;gap:30px;flex-wrap:wrap}
+  .follow .from,.follow .to{text-align:center}
+  .follow .lab{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--ink-faint);margin-bottom:8px}
+  .follow .big{font-family:'Newsreader',serif;font-weight:600;line-height:1}
+  .follow .from .big{font-size:42px;color:var(--ink-faint)}
+  .follow .to .big{font-size:62px;color:var(--accent)}
+  .follow .arrow{flex:1;min-width:90px;height:2px;background:linear-gradient(90deg,var(--line),var(--accent));position:relative}
+  .follow .arrow::after{content:"";position:absolute;right:0;top:-4px;border-left:9px solid var(--accent);border-top:5px solid transparent;border-bottom:5px solid transparent}
+  .follow .delta{font-family:'Newsreader',serif;font-style:italic;font-size:18px;color:var(--green);margin-top:6px}
+
+  /* sales row */
+  .salesrow{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:680px){.salesrow{grid-template-columns:1fr}}
+  .sbox{background:var(--card);border:1px solid var(--line-soft);border-radius:12px;padding:24px 26px;text-align:center}
+  .sbox .n{font-family:'Newsreader',serif;font-size:38px;font-weight:500;line-height:1}
+  .sbox .l{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);font-weight:600;margin-top:10px}
+
+  .callout{border-left:3px solid var(--accent);background:linear-gradient(90deg,rgba(93,58,96,.06),transparent);border-radius:0 12px 12px 0;padding:20px 26px}
+  .callout.green{border-color:var(--green);background:linear-gradient(90deg,rgba(92,110,79,.09),transparent)}
+  .callout h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--accent);margin-bottom:10px}
+  .callout.green h4{color:var(--green)}
+
+  .note{background:var(--bg-2);border-radius:12px;padding:24px 28px;font-family:'Newsreader',serif;font-style:italic;font-size:19px;line-height:1.5}
+
+  /* next steps */
+  ul.steps{list-style:none}
+  ul.steps li{position:relative;padding-left:30px;margin-bottom:14px;line-height:1.55}
+  ul.steps li::before{content:"";position:absolute;left:6px;top:9px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  ul.steps li .lab{font-weight:700}
+
+  footer{padding:54px 0 70px;border-top:1px solid var(--line);text-align:center}
+  footer .fm{font-family:'Newsreader',serif;letter-spacing:.2em;text-transform:uppercase;font-size:13px;color:var(--ink-soft)}
+  footer p{color:var(--ink-faint);font-size:12.5px;margin-top:12px;letter-spacing:.03em}
+
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+  .fade{opacity:0;transform:translateY(14px);animation:fu .85s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes fu{to{opacity:1;transform:none}}
+
+  @media print{
+    nav,#bar{display:none}body{font-size:11pt;background:#fff}.reveal{opacity:1;transform:none}
+    section{padding:16px 0}.card,.sbox,.stat,.callout,.note,.follow{break-inside:avoid}
+    .stat,.sbox,.callout,.follow .to .big,.stat.accent .n,.follow .arrow{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    h1{font-size:30pt}
+  }
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<nav>
+  <div class="inner">
+    <div class="mark">Colvera Profumi</div>
+    <div class="navlinks">
+      <a href="#sintesi">Sintesi</a>
+      <a href="#risultati">Risultati</a>
+      <a href="#vendite">Vendite</a>
+      <a href="#lettura">Lettura</a>
+      <a href="#prossimo">Prossimi passi</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="rule fade" style="animation-delay:.05s"></div>
+    <div class="eyebrow fade" style="animation-delay:.1s">Report mensile · Social Advertising</div>
+    <h1 class="fade" style="animation-delay:.2s">Giugno 2026</h1>
+    <p class="sub fade" style="animation-delay:.32s">Il primo mese del piano. Una fase di costruzione che ha superato le attese: forte crescita del marchio e vendite che hanno quasi coperto l'investimento.</p>
+    <div class="meta-row fade" style="animation-delay:.46s">
+      <div class="meta-cell"><div class="k">Periodo</div><div class="v">11 – 30 Giu<small>primo mese attivo</small></div></div>
+      <div class="meta-cell"><div class="k">Fase del piano</div><div class="v">Costruzione<small>Fase 1 di 3</small></div></div>
+      <div class="meta-cell"><div class="k">Canale</div><div class="v">Instagram<small>+ Facebook</small></div></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- SINTESI -->
+<section id="sintesi" style="border-top:none" class="reveal">
+  <div class="narrow">
+    <p>Giugno era il primo mese del piano e, per sua natura, una fase di <strong>costruzione</strong>: l'obiettivo dichiarato non era il ritorno economico immediato, ma far conoscere il marchio, far crescere il pubblico e gettare le basi per le vendite della seconda metà dell'anno. I risultati hanno superato questa aspettativa su entrambi i fronti: il profilo è cresciuto in modo deciso e, pur essendo un mese d'investimento, le vendite hanno quasi coperto la spesa pubblicitaria.</p>
+  </div>
+</section>
+
+<!-- RISULTATI -->
+<section id="risultati">
+  <div class="sec-head reveal"><div class="sec-num">01</div><h2>I risultati su Instagram</h2></div>
+  <div class="stats reveal">
+    <div class="stat"><div class="n">75.042</div><div class="l">Visualizzazioni</div></div>
+    <div class="stat"><div class="n">30.337</div><div class="l">Copertura</div></div>
+    <div class="stat"><div class="n">1.274</div><div class="l">Interazioni</div></div>
+    <div class="stat accent"><div class="n">+400</div><div class="l">Nuovi follower</div></div>
+    <div class="stat"><div class="n">2.235</div><div class="l">Clic sul sito</div></div>
+    <div class="stat"><div class="n">3.601</div><div class="l">Visite al profilo</div></div>
+    <div class="stat accent"><div class="n">12</div><div class="l">Vendite</div></div>
+    <div class="stat"><div class="n">€373</div><div class="l">Ricavato vendite</div></div>
+  </div>
+  <p class="small muted reveal" style="margin-top:16px">Dati relativi al periodo 11–30 giugno. Le campagne hanno raggiunto complessivamente oltre 155.000 visualizzazioni tra Instagram e Facebook.</p>
+</section>
+
+<!-- FOLLOWER -->
+<section id="follower">
+  <div class="sec-head reveal"><div class="sec-num">02</div><h2>La crescita del <em>marchio</em></h2></div>
+  <div class="narrow reveal">
+    <p>Il risultato più evidente del mese è la crescita del profilo. La spinta dei contenuti video verso un pubblico nuovo e in target ha portato migliaia di visite al profilo e una forte acquisizione di follower.</p>
+  </div>
+  <div class="card reveal" style="margin-top:24px">
+    <div class="follow">
+      <div class="from"><div class="lab">Inizio</div><div class="big">~90</div></div>
+      <div class="arrow"></div>
+      <div class="to"><div class="lab">Oggi</div><div class="big">522</div><div class="delta">circa 6 volte tanto</div></div>
+    </div>
+  </div>
+  <p class="muted reveal" style="margin-top:22px;max-width:var(--readw)">Questa crescita non è un risultato fine a sé stesso: ogni nuovo follower è una persona che ora conosce il marchio e che potrà tradursi in vendita, in particolare nel periodo di fine anno. La crescita del pubblico e le vendite si rafforzano a vicenda.</p>
+</section>
+
+<!-- VENDITE -->
+<section id="vendite">
+  <div class="sec-head reveal"><div class="sec-num">03</div><h2>Le vendite</h2></div>
+  <div class="salesrow reveal">
+    <div class="sbox"><div class="n">12</div><div class="l">Vendite nel mese</div></div>
+    <div class="sbox"><div class="n">€373</div><div class="l">Ricavato</div></div>
+    <div class="sbox"><div class="n">€31</div><div class="l">Valore medio ordine</div></div>
+  </div>
+  <div class="callout green reveal" style="margin-top:24px">
+    <h4>Un dato che va oltre le attese</h4>
+    <p class="muted">Giugno era pianificato come mese di investimento, con un ritorno economico atteso minimo o nullo. Nonostante questo, le vendite hanno recuperato circa l'<strong>85% della spesa pubblicitaria</strong> già al primo mese — un risultato in anticipo sul piano, su un marchio ancora in fase di lancio. Il valore medio degli ordini conferma inoltre che il nuovo formato da 10ml a €20 sta funzionando come porta d'ingresso, con acquisti spesso superiori al singolo formato base.</p>
+  </div>
+</section>
+
+<!-- LETTURA -->
+<section id="lettura">
+  <div class="sec-head reveal"><div class="sec-num">04</div><h2>Come leggere questi risultati</h2></div>
+  <div class="narrow reveal">
+    <p>Secondo il piano, ci troviamo nella prima delle tre fasi — la <strong>Costruzione</strong> (giugno–agosto) — pensata per far crescere notorietà e pubblico più che per generare il massimo delle vendite. In quest'ottica, giugno ha fatto centro: ha costruito un pubblico ampio e coinvolto, ha quasi quintuplicato i follower e ha comunque portato vendite reali che hanno quasi pareggiato i costi.</p>
+    <p>Il valore di questo mese, però, non si misura solo in ciò che ha venduto: si misura soprattutto nel pubblico che ha creato. Le migliaia di persone raggiunte, che hanno guardato i video, visitato il profilo e mostrato interesse, costituiscono il bacino su cui si appoggeranno le campagne di vendita dell'autunno e, soprattutto, del periodo natalizio — la fase in cui si concentra il ritorno più alto dell'intero piano.</p>
+  </div>
+  <div class="note reveal" style="margin-top:26px">
+    In sintesi: il primo mese ha superato le attese sia sulla crescita del marchio sia sulle vendite, ed è esattamente il tipo di fondamenta su cui costruire un risultato solido nei mesi che contano di più.
+  </div>
+</section>
+
+<!-- PROSSIMO -->
+<section id="prossimo">
+  <div class="sec-head reveal"><div class="sec-num">05</div><h2>I prossimi passi</h2></div>
+  <div class="reveal">
+    <ul class="steps">
+      <li><span class="lab">Luglio e agosto — si continua a costruire.</span> Si prosegue con i contenuti e la crescita del pubblico, mantenendo attiva la spinta alle vendite sul pubblico più vicino all'acquisto. L'estate viene sfruttata per ampliare la base a costi vantaggiosi.</li>
+      <li><span class="lab">Settembre — si attivano le vendite.</span> Con il marchio ormai più conosciuto e un pubblico ampio costruito durante l'estate, le campagne di vendita diventano l'obiettivo primario, rivolte anche a nuovi potenziali clienti.</li>
+      <li><span class="lab">Novembre e dicembre — la stagione decisiva.</span> Il periodo dei regali, in cui si concentra la quota più rilevante delle vendite. È qui che il pubblico costruito in questi mesi genera il ritorno più alto.</li>
+    </ul>
+  </div>
+  <p class="muted reveal" style="margin-top:24px;max-width:var(--readw)">Il piano procede come previsto, con un primo mese che parte addirittura in vantaggio rispetto agli obiettivi. La direzione è quella giusta: costruire ora il pubblico e la riconoscibilità che renderanno il periodo di fine anno il più redditizio.</p>
+</section>
+
+</div><!-- /wrap -->
+
+<footer>
+  <div class="wrap">
+    <div class="fm">Colvera Profumi</div>
+    <p>Report mensile · Giugno 2026 · Social Advertising · Documento riservato</p>
+  </div>
+</footer>
+
+<script>
+  var bar=document.getElementById('bar');
+  function prog(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%';}
+  document.addEventListener('scroll',prog,{passive:true});window.addEventListener('resize',prog);prog();
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+</script>
+</body>
+</html>
